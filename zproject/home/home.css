@@ -1,0 +1,191 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    background: #1a1a1a;
+    color: white;
+    font-size: calc(2px + 2vw);
+    font-family: myFont, serif;
+}
+
+@font-face {
+    font-family: myFont;
+    src: url(../src/other/roboto.zip);
+}
+
+/*header*/
+header {
+    padding: 5%;
+    font-size: calc(2px + 5vw);
+    text-align: center;
+}
+
+
+
+
+/*nav*/
+nav{
+    padding: 2%;
+    background-color: black;
+}
+
+ul{
+    list-style-type: none;
+    padding: 0;
+}
+
+#links ul{
+    text-align: center;
+}
+
+#links li{
+    display: inline;
+    padding: 2% 4%;
+    border: 3px solid white;
+}
+#menu li:hover{
+    box-shadow: 0 0 20px white;
+    transition: 0.3s;
+}
+
+#links a{
+    text-decoration: none;
+    color: white;
+}
+
+
+
+/*main*/
+
+main{
+    height: 100vh;
+}
+
+main ul{
+    list-style: none;
+}
+
+main ul li{
+    list-style: none;
+   text-align: center;
+    margin: 20%;
+    display: inline;
+    margin: 30%;
+}
+
+main ul a{
+    text-decoration: none;
+    color: white;
+    background: black;
+    padding: 10%;
+}
+
+
+
+
+/*footer*/
+footer{
+    padding: 2%;
+    background-color: black;
+}
+
+footer a{
+    color: white;
+}
+
+
+
+@media screen and (max-width: 750px) {
+
+    #menu{
+        display: inline;
+        position: absolute;
+        width: 100vh;
+        max-width: 30%;
+        top: 19%;
+        transition: .3s ease;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        color: white;
+        background-color: black;
+        padding: 0;
+        left: -40%;
+    }
+
+    #menu li:hover{
+        box-shadow: 0 0 20px white;
+        position: relative;
+        transform: scale(1.1);
+        transition: 0.3s;
+
+    }
+
+    #links ul.active{
+        left: 0;
+    }
+
+    nav{
+        display: flex;
+        padding: 0;
+    }
+
+    #links li{
+        display: block;
+        background-color: black;
+        padding: 10% 0%;
+        border-top: solid 2px white;
+        border-bottom: solid 2px white;
+    }
+
+
+    #ham{
+        height: 40px;
+        width: 40px;
+        margin-left: 20%;
+        position: relative;
+    }
+
+    #ham span{
+        height: 4px;
+        width: 100%;
+        background-color: red;
+        border-radius: 25px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.4s ease;
+    }
+
+    #ham span:nth-child(1){
+        top: 25%;
+    }
+
+    #ham span:nth-child(2){
+        top: 75%;
+    }
+
+
+    #ham.active span:nth-child(1){
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    #ham.active span:nth-child(2){
+        opacity: 0;
+    }
+
+    #ham.active span:nth-child(3){
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+
+
+}

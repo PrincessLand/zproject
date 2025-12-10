@@ -1,0 +1,286 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: white;
+    color: white;
+    font-size: calc(2px + 2vw);
+    font-family: myFont, serif;
+}
+
+#all{
+    width: 80%;
+    margin: auto;
+    background: #1a1a1a;
+}
+
+@font-face {
+    font-family: 'Kumar One';
+    src: url('src/KumarOne-Regular.ttf');
+}
+
+/*header*/
+header{
+    text-align: center;
+    padding: 5% 0;
+    font-family: 'Kumar One', serif;
+}
+
+header h1{
+    color: white;
+    font-size: calc(2px + 3.2vw);
+}
+
+
+header p{
+    color: #FAF8F1;
+    font-size: calc(2px + 1vw);
+    padding-top: 1.5%;
+}
+
+
+
+
+/*nav*/
+nav{
+    padding: 2%;
+    background-color: black;
+}
+
+ul{
+    list-style-type: none;
+    padding: 0;
+}
+
+#links ul{
+    text-align: center;
+}
+
+#links li{
+    display: inline;
+    padding: 2% 3%;
+    border: 3px solid white;
+}
+#menu li:hover{
+    box-shadow: 0 0 20px white;
+    transition: 0.3s;
+}
+
+#links a{
+    text-decoration: none;
+    color: white;
+}
+
+
+/*main*/
+main{
+}
+
+#top{
+    padding: 3%;
+    text-align: center;
+    background-color: #272E39;
+    margin-bottom: 3%;
+    font-size: calc(2px + 1.6vw);
+
+}
+
+#join{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 2% 0;
+}
+
+#paragraph{
+    width: 100%;
+    padding-right: 2%;
+    font-size: calc(2px + 2.4vw);
+    padding-left: 2%;
+    color: yellow;
+}
+
+
+
+
+/*celebs*/
+
+#celebs{
+    width: 60%;
+}
+
+
+#celebs p{
+    margin-left: 0;
+    display: inline;
+}
+#celebs div{
+    display: inline;
+}
+#celebs li{
+    padding: 2%;
+    margin-bottom: 12%;
+    margin-left: 3%;
+    display: block;
+    font-size: calc(2px + 2vw);
+    align-content: center;
+
+}
+
+#celebs li:hover{
+    text-decoration: underline;
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+
+#celebs #billie:hover{ color: lawngreen;}
+#celebs #sabrina:hover{ color: deepskyblue;}
+#celebs #chappell:hover{ color: deeppink;}
+#celebs #doja:hover{ color: magenta;}
+#celebs #ice:hover{ color: darkorange;}
+#celebs #nas:hover{ color: red;}
+#celebs #urban:hover{ color: gold;}
+
+#celebs img{
+    border-radius: 50%;
+}
+
+
+
+
+/*footer*/
+footer{
+    padding: 2%;
+    background-color: black;
+}
+
+footer a{
+    color: white;
+}
+
+img{
+    max-width: 30%;
+    max-height: 20%;
+    display: inline;
+}
+
+/*Credit for media screen hamburger menu. This credit also applies tp the js part as well:
+
+I watched a tutorial on how to make the hamburger menu and pop-up on youtube
+from the creator “gotreehouse”. Span elements/tags used rather than div because
+ spans are inline elements and can exist together when 2 of the spans come together
+  to form an “X”. Transform property visually manipulates an element without affecting
+   its root position. This paired with “translate” moves the span tag both horizontally
+   and vertically negative, making both spans intersect in the middle. “.active” is a class
+    selector that can be called on by my JavaScript to activate the change I’d like to make
+     to my css. In this case that would be changing the hamburger icon to an “X,” and bringing
+      the nav menu back to the screen after being previously hidden.
+*/
+
+@media screen and (max-width: 750px) {
+
+    #menu{
+        display: inline;
+        position: absolute;
+        width: 100vh;
+        max-width: 25%;
+        top: 19%;
+        transition: .3s ease;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        color: white;
+        background-color: black;
+        padding: 0;
+        left: -40%;
+    }
+/*Credit for scaling and box shadow:
+
+Transform:scale property was learned on tiktok from “@dev_flash.” Scale allows for an
+ element to get bigger if value is greater than one, and smaller if less than 1. I chose
+  to scale my LIs in nav to be bigger when hovering adds nice feedback for the user.
+  I also learned the “box-shadow” property from the tiktok user “@hamza202781.”
+  This property adds a rectangular gradient/blur around an element.
+  I chose not to off-set it, and blur it out 20px.
+*/
+    #menu li:hover{
+        box-shadow: 0 0 20px white;
+        position: relative;
+        transform: scale(1.1);
+        transition: 0.3s;
+
+    }
+
+    #links ul.active{
+        left: 10%;
+    }
+
+    nav{
+        display: flex;
+        padding: 0;
+    }
+
+    #links li{
+        display: block;
+        background-color: black;
+        padding: 10% 0%;
+        border-top: solid 2px white;
+        border-bottom: solid 2px white;
+    }
+
+
+    #ham{
+        height: 35px;
+        width: 35px;
+        margin-left: 20%;
+        position: relative;
+    }
+
+    #ham span{
+        height: 3px;
+        width: 100%;
+        background-color: red;
+        border-radius: 25px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.4s ease;
+    }
+
+    #ham span:nth-child(1){
+        top: 25%;
+    }
+
+    #ham span:nth-child(2){
+        top: 75%;
+    }
+
+
+    #ham.active span:nth-child(1){
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    #ham.active span:nth-child(2){
+        opacity: 0;
+    }
+
+    #ham.active span:nth-child(3){
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+
+
+}
+
+@media screen and (max-width: 600px) {
+    #menu{
+        top: 17%;
+    }
+}
